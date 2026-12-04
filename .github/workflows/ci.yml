@@ -18,3 +18,4 @@ jobs:
       - run: ruff check .
       - run: pytest -q
       - run: control-tower run --out out --no-llm
+      - run: control-tower run --data data/sample --as-of 2026-12-04 --out out-csv --no-llm --policy policy.example.json

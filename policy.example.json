@@ -1,0 +1,10 @@
+{
+  "stage_days": {
+    "sea": {"booked": 7, "departed": 24, "arrived": 5, "cleared": 3},
+    "air": {"booked": 3, "departed": 4, "arrived": 3, "cleared": 2}
+  },
+  "critical_overrun": 2.0,
+  "safety_days": 7,
+  "critical_cover_days": 3,
+  "overstock_days": 120
+}

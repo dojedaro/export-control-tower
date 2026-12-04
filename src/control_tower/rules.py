@@ -6,9 +6,11 @@ Thresholds live in `Policy`, not in the rule bodies.
 
 from __future__ import annotations
 
+import json
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from datetime import date, timedelta
+from pathlib import Path
 
 from .models import Alert, Item, Mode, Severity, Shipment, Stage, StockPosition
 
@@ -30,6 +32,35 @@ class Policy:
     critical_cover_days: int = 3  # below this, a stock-out is imminent
     overstock_days: int = 120
 
+    def __post_init__(self) -> None:
+        for mode in Mode:
+            norms = self.stage_days.get(mode)
+            if norms is None:
+                raise ValueError(f"policy has no stage days for mode '{mode.value}'")
+            missing = [s.value for s in Stage if s is not Stage.RECEIVED and s not in norms]
+            if missing:
+                raise ValueError(f"policy for '{mode.value}' is missing stages: {', '.join(missing)}")
+            if any(days < 0 for days in norms.values()):
+                raise ValueError(f"policy for '{mode.value}' has negative stage days")
+        if self.critical_overrun <= 1 or self.safety_days < 0 or self.critical_cover_days < 0 or self.overstock_days <= 0:
+            raise ValueError("policy thresholds out of range")
+
+    @classmethod
+    def from_json(cls, path: str | Path) -> Policy:
+        """Load thresholds from JSON; any key left out keeps its default."""
+        raw = json.loads(Path(path).read_text(encoding="utf-8"))
+        kwargs: dict[str, object] = {k: v for k, v in raw.items() if k != "stage_days"}
+        if "stage_days" in raw:
+            stage_days = {mode: dict(days) for mode, days in DEFAULT_STAGE_DAYS.items()}
+            for mode, days in raw["stage_days"].items():
+                for stage, n in days.items():
+                    stage_days[Mode(mode)][Stage(stage)] = int(n)
+            kwargs["stage_days"] = stage_days
+        unknown = set(kwargs) - {f.name for f in fields(cls)}
+        if unknown:
+            raise ValueError(f"unknown policy keys: {', '.join(sorted(unknown))}")
+        return cls(**kwargs)  # type: ignore[arg-type]
+
 
 _STAGE_PHRASE = {
     Stage.BOOKED: "waiting to depart",
@@ -40,7 +71,8 @@ _STAGE_PHRASE = {
 
 
 def days_in_stage(shipment: Shipment, as_of: date) -> int:
-    return (as_of - shipment.stage_entered_on).days
+    """Days since the shipment entered its stage (0 if the record is dated after the report date)."""
+    return max((as_of - shipment.stage_entered_on).days, 0)
 
 
 def projected_arrival(shipment: Shipment, as_of: date, policy: Policy) -> date:
@@ -152,15 +184,36 @@ def unregistered_items(shipments: list[Shipment], items: dict[str, Item], as_of:
     return alerts
 
 
+def unknown_skus(shipments: list[Shipment], items: dict[str, Item], as_of: date, policy: Policy) -> list[Alert]:
+    """SKUs on an open shipment that the item master does not know: customs cannot be filed for them."""
+    alerts = []
+    for s in shipments:
+        if s.stage.order >= Stage.CLEARED.order:
+            continue
+        unknown = sorted({sku for sku, _ in s.lines if sku not in items})
+        if unknown:
+            alerts.append(
+                Alert(
+                    code="unknown_sku",
+                    severity=Severity.CRITICAL,
+                    subject=s.shipment_id,
+                    message=f"{s.shipment_id} lists {len(unknown)} SKU(s) that are not in the item master: {', '.join(unknown)}.",
+                    action="Add the SKUs to the item master (HS code, import registration) or correct the shipment lines.",
+                    facts={"skus": unknown},
+                )
+            )
+    return alerts
+
+
 def stock_risk(stock: list[StockPosition], shipments: list[Shipment], as_of: date, policy: Policy) -> list[Alert]:
     """Flag SKUs that will sell out before replenishment arrives, and heavy overstock."""
-    inbound: dict[str, list[tuple[date, int]]] = {}
+    inbound: dict[str, list[tuple[date, int, str]]] = {}
     for s in shipments:
         if s.stage is Stage.RECEIVED:
             continue
         arrival = projected_arrival(s, as_of, policy)
         for sku, units in s.lines:
-            inbound.setdefault(sku, []).append((arrival, units))
+            inbound.setdefault(sku, []).append((arrival, units, s.shipment_id))
 
     air_lead = sum(policy.stage_days[Mode.AIR].values())
     alerts = []
@@ -169,14 +222,24 @@ def stock_risk(stock: list[StockPosition], shipments: list[Shipment], as_of: dat
             continue
         cover = pos.on_hand / pos.daily_demand
         arrivals = sorted(inbound.get(pos.sku, []))
-        next_arrival = arrivals[0][0] if arrivals else None
+        next_arrival, _, next_shipment = arrivals[0] if arrivals else (None, 0, None)
         days_to_next = (next_arrival - as_of).days if next_arrival else math.inf
-        inbound_units = sum(units for _, units in arrivals)
+        inbound_units = sum(units for _, units, _ in arrivals)
 
         if cover < days_to_next and cover < air_lead + policy.safety_days:
-            gap_days = (min(days_to_next, air_lead) - cover) if next_arrival else air_lead + policy.safety_days - cover
-            order_units = math.ceil(pos.daily_demand * (air_lead + policy.safety_days)) - pos.on_hand
-            order_units = max(order_units - (inbound_units if days_to_next <= air_lead else 0), 0)
+            facts: dict[str, object] = {
+                "cover_days": round(cover, 1),
+                "days_to_next_arrival": None if next_arrival is None else days_to_next,
+                "stockout_days": round(days_to_next - cover, 1) if next_arrival else None,
+            }
+            if next_arrival is not None and days_to_next <= air_lead:
+                # A new air order cannot land before the shipment already on its way: speed that one up.
+                action = f"Expedite {next_shipment} (due in {days_to_next} days); a new air order would not arrive sooner."
+                facts["expedite_shipment"] = next_shipment
+            else:
+                order_units = max(math.ceil(pos.daily_demand * (air_lead + policy.safety_days)) - pos.on_hand, 1)
+                action = f"Place an urgent air order of about {order_units} units."
+                facts["suggested_air_order_units"] = order_units
             alerts.append(
                 Alert(
                     code="stockout_risk",
@@ -186,13 +249,8 @@ def stock_risk(stock: list[StockPosition], shipments: list[Shipment], as_of: dat
                         f"{pos.sku} has {cover:.1f} days of stock; "
                         + (f"the next delivery is {days_to_next} days away." if next_arrival else "nothing is on the way.")
                     ),
-                    action=f"Place an urgent air order of about {order_units} units.",
-                    facts={
-                        "cover_days": round(cover, 1),
-                        "days_to_next_arrival": None if not next_arrival else days_to_next,
-                        "gap_days": round(max(gap_days, 0), 1),
-                        "suggested_air_order_units": order_units,
-                    },
+                    action=action,
+                    facts=facts,
                 )
             )
         elif cover + inbound_units / pos.daily_demand > policy.overstock_days:
@@ -225,6 +283,7 @@ def run_all(
         + late_arrival(shipments, as_of, policy)
         + missing_documents(shipments, as_of, policy)
         + unregistered_items(shipments, by_sku, as_of, policy)
+        + unknown_skus(shipments, by_sku, as_of, policy)
         + stock_risk(stock, shipments, as_of, policy)
         + audit_item_master(items)
     )

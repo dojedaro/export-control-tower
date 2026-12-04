@@ -62,8 +62,12 @@ def test_slack_dry_run_writes_payload(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "slack_payload.json").read_text())["text"] == payload["text"]
 
 
-def test_slack_failure_does_not_raise(tmp_path):
-    result = slack.deliver({"text": "x", "blocks": []}, tmp_path, webhook_url="http://127.0.0.1:9/nowhere", timeout=1)
+def test_slack_failure_does_not_raise(tmp_path, monkeypatch):
+    def down(*args, **kwargs):
+        raise OSError("connection refused")
+
+    monkeypatch.setattr(slack.urllib.request, "urlopen", down)
+    result = slack.deliver({"text": "x", "blocks": []}, tmp_path, webhook_url="https://hooks.slack.com/services/T/B/x")
     assert result.startswith("Slack send failed")
 
 

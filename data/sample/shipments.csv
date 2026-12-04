@@ -1,0 +1,28 @@
+shipment_id,mode,origin,destination,booked_on,stage,stage_entered_on,eta,documents,lines
+SHP-1900,air,Incheon,Delhi,2026-11-22,booked,2026-12-02,2026-12-17,certificate_of_origin;commercial_invoice;import_registration;packing_list,SEO-ESS-100:436;HAN-CRE-50:68
+SHP-1901,sea,Busan,Nhava Sheva,2026-11-11,departed,2026-11-21,2026-12-26,certificate_of_origin;commercial_invoice;import_registration;packing_list,BOM-TON-150:262;SEO-MAS-10:51;HAN-CLE-150:234;MOR-TON-150:72
+SHP-1902,sea,Busan,Nhava Sheva,2026-11-22,arrived,2026-12-02,2026-12-13,certificate_of_origin;commercial_invoice;import_registration;packing_list,HAN-CLE-150:266;BOM-TIN-4:332
+SHP-1903,air,Incheon,Delhi,2026-11-22,cleared,2026-12-02,2026-12-07,certificate_of_origin;commercial_invoice;import_registration;packing_list,JEJ-ESS-100:68;BOM-SUN-50:97;BOM-ESS-100:60
+SHP-1904,sea,Busan,Nhava Sheva,2026-11-21,received,2026-12-01,2026-12-07,certificate_of_origin;commercial_invoice;import_registration;packing_list,HAN-CLE-150:226;HAN-SUN-50:68;SEO-CRE-50:419;BOM-TON-150:192
+SHP-1905,sea,Busan,Nhava Sheva,2026-11-21,booked,2026-12-01,2027-01-12,certificate_of_origin;commercial_invoice;import_registration;packing_list,MOR-CLE-150:161;MOR-TON-150:66;BOM-SUN-50:100
+SHP-1906,air,Incheon,Delhi,2026-11-23,departed,2026-12-03,2026-12-15,certificate_of_origin;commercial_invoice;import_registration;packing_list,JEJ-MAS-10:224;BOM-SUN-50:118;HAN-CRE-50:58
+SHP-1907,sea,Busan,Nhava Sheva,2026-11-23,arrived,2026-12-03,2026-12-14,certificate_of_origin;commercial_invoice;import_registration;packing_list,BOM-TIN-4:349;SEO-CLE-150:472;JEJ-CRE-50:277
+SHP-1908,sea,Busan,Nhava Sheva,2026-11-24,cleared,2026-12-04,2026-12-10,certificate_of_origin;commercial_invoice;import_registration;packing_list,HAN-CRE-50:54;MOR-MAS-10:403
+SHP-1909,air,Incheon,Delhi,2026-11-22,received,2026-12-02,2026-12-07,certificate_of_origin;commercial_invoice;import_registration;packing_list,MOR-MAS-10:271;SEO-SER-30:260;SEO-MAS-10:58
+SHP-1910,sea,Busan,Nhava Sheva,2026-11-18,booked,2026-11-28,2027-01-09,certificate_of_origin;commercial_invoice;import_registration;packing_list,BOM-CLE-150:306;HAN-SUN-50:87
+SHP-1911,sea,Busan,Nhava Sheva,2026-11-18,departed,2026-11-28,2027-01-02,certificate_of_origin;commercial_invoice;import_registration;packing_list,JEJ-MAS-10:293;HAN-TIN-4:186;BOM-SER-30:51
+SHP-1912,air,Incheon,Delhi,2026-11-24,arrived,2026-12-04,2026-12-12,certificate_of_origin;commercial_invoice;import_registration;packing_list,MOR-CLE-150:223;MOR-TON-150:45;JEJ-TON-150:104
+SHP-1913,sea,Busan,Nhava Sheva,2026-11-22,cleared,2026-12-02,2026-12-08,certificate_of_origin;commercial_invoice;import_registration;packing_list,HAN-ESS-100:109;HAN-CLE-150:207;MOR-TIN-4:114
+SHP-1914,sea,Busan,Nhava Sheva,2026-11-24,received,2026-12-04,2026-12-07,certificate_of_origin;commercial_invoice;import_registration;packing_list,JEJ-SUN-50:466;BOM-SER-30:65;MOR-TON-150:57;BOM-SUN-50:97
+SHP-1915,air,Incheon,Delhi,2026-11-24,booked,2026-12-04,2026-12-19,certificate_of_origin;commercial_invoice;import_registration;packing_list,JEJ-TON-150:102;SEO-SER-30:228;BOM-SER-30:83;MOR-CLE-150:196
+SHP-1916,sea,Busan,Nhava Sheva,2026-10-31,departed,2026-11-10,2026-12-15,certificate_of_origin;commercial_invoice;import_registration;packing_list,SEO-CRE-50:355;HAN-CRE-50:54;SEO-SER-30:313;BOM-MAS-10:217
+SHP-1917,sea,Busan,Nhava Sheva,2026-11-22,arrived,2026-12-02,2026-12-13,certificate_of_origin;commercial_invoice;import_registration;packing_list,JEJ-TON-150:118;SEO-TON-150:330;MOR-CRE-50:79;SEO-ESS-100:423
+SHP-1918,air,Incheon,Delhi,2026-11-22,cleared,2026-12-02,2026-12-07,certificate_of_origin;commercial_invoice;import_registration;packing_list,HAN-ESS-100:86;SEO-CLE-150:454;BOM-SER-30:61;SEO-SER-30:318
+SHP-1919,sea,Busan,Nhava Sheva,2026-11-21,received,2026-12-01,2026-12-07,certificate_of_origin;commercial_invoice;import_registration;packing_list,JEJ-SUN-50:287;HAN-CRE-50:66;SEO-TON-150:266
+SHP-1920,sea,Busan,Nhava Sheva,2026-11-21,booked,2026-12-01,2027-01-12,certificate_of_origin;commercial_invoice;import_registration;packing_list,HAN-TON-150:204;BOM-SER-30:53;JEJ-ESS-100:84;HAN-CRE-50:74
+SHP-1921,air,Incheon,Delhi,2026-11-21,departed,2026-12-01,2026-12-13,certificate_of_origin;commercial_invoice;import_registration;packing_list,MOR-MAS-10:287;JEJ-TIN-4:237;JEJ-TON-150:113
+SHP-2041,sea,Busan,Nhava Sheva,2026-11-15,arrived,2026-11-25,2026-12-03,certificate_of_origin;commercial_invoice;packing_list,HAN-SER-30:328;MOR-CRE-50:102
+SHP-2052,air,Incheon,Delhi,2026-11-17,departed,2026-11-27,2026-12-05,certificate_of_origin;commercial_invoice;import_registration;packing_list,BOM-TON-150:237
+SHP-2063,sea,Busan,Nhava Sheva,2026-11-22,booked,2026-12-02,2027-01-13,commercial_invoice;import_registration;packing_list,JEJ-CLE-150:147
+SHP-2074,sea,Busan,Nhava Sheva,2026-11-14,departed,2026-11-24,2026-12-29,certificate_of_origin;commercial_invoice;import_registration;packing_list,JEJ-SER-30:181;SEO-TON-150:319
+SHP-2085,sea,Busan,Nhava Sheva,2026-11-12,departed,2026-11-22,2026-12-27,certificate_of_origin;commercial_invoice;import_registration;packing_list,MOR-ESS-100:588
