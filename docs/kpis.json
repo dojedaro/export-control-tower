@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-12-04",
+  "open_shipments": 23,
+  "units_in_pipeline": 12324,
+  "on_time_rate": 0.913,
+  "at_customs": 5,
+  "avg_days_at_customs": 2.8,
+  "skus_tracked": 42,
+  "skus_at_stockout_risk": 2,
+  "median_cover_days": 45.0,
+  "item_master_issues": 4,
+  "alerts": {
+    "critical": 3,
+    "warning": 10,
+    "info": 1
+  },
+  "shipments_by_stage": {
+    "booked": 6,
+    "departed": 8,
+    "arrived": 5,
+    "cleared": 4,
+    "received": 4
+  }
+}
