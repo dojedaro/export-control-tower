@@ -22,70 +22,70 @@
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": ":red_circle: *SHP-2041*: SHP-2041 is missing import registration.\n_Next:_ Get the documents from the brand or forwarder before the goods reach customs."
+        "text": ":red_circle: *SHP-2041* _(open since 2026-12-04)_: SHP-2041 is missing import registration.\n_Next:_ Get the documents from the brand or forwarder before the goods reach customs."
       }
     },
     {
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": ":red_circle: *SEO-SUN-50*: SEO-SUN-50 has 2.0 days of stock; nothing is on the way.\n_Next:_ Place an urgent air order of about 312 units."
+        "text": ":red_circle: *SEO-SUN-50* _(open since 2026-12-04)_: SEO-SUN-50 has 2.0 days of stock; nothing is on the way.\n_Next:_ Place an urgent air order of about 312 units."
       }
     },
     {
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": ":red_circle: *SHP-2074*: SHP-2074 carries 1 SKU with no import registration: JEJ-SER-30.\n_Next:_ Pull these SKUs from the shipment or file the registration; customs will not release them."
+        "text": ":red_circle: *SHP-2074* _(open since 2026-12-04)_: SHP-2074 carries 1 SKU with no import registration: JEJ-SER-30.\n_Next:_ Pull these SKUs from the shipment or file the registration; customs will not release them."
       }
     },
     {
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": ":large_orange_circle: *SHP-2041*: SHP-2041 has been held at customs in Nhava Sheva for 9 days (normal: 5).\n_Next:_ Call the customs broker for the hold reason and send any missing document today."
+        "text": ":large_orange_circle: *SHP-2041* _(open since 2026-12-04)_: SHP-2041 has been held at customs in Nhava Sheva for 9 days (normal: 5).\n_Next:_ Call the customs broker for the hold reason and send any missing document today."
       }
     },
     {
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": ":large_orange_circle: *HAN-TON-150*: 2 SKUs look like the same product: HAN-TON-150, HAN-TON-150-MP ('Haneul Lab Rice Toner 150ml').\n_Next:_ Keep HAN-TON-150 as the master SKU and map the others to it in every channel."
+        "text": ":large_orange_circle: *HAN-TON-150* _(open since 2026-12-04)_: 2 SKUs look like the same product: HAN-TON-150, HAN-TON-150-MP ('Haneul Lab Rice Toner 150ml').\n_Next:_ Keep HAN-TON-150 as the master SKU and map the others to it in every channel."
       }
     },
     {
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": ":large_orange_circle: *SEO-CLE-150*: 2 SKUs look like the same product: SEO-CLE-150, SEO-CLE-150B ('Seoul Dew Low pH Gel Cleanser 150ml').\n_Next:_ Keep SEO-CLE-150 as the master SKU and map the others to it in every channel."
+        "text": ":large_orange_circle: *SEO-CLE-150* _(open since 2026-12-04)_: 2 SKUs look like the same product: SEO-CLE-150, SEO-CLE-150B ('Seoul Dew Low pH Gel Cleanser 150ml').\n_Next:_ Keep SEO-CLE-150 as the master SKU and map the others to it in every channel."
       }
     },
     {
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": ":large_orange_circle: *BOM-TIN-4*: BOM-TIN-4 (Bomi Beauty Velvet Lip Tint 4g) has no HS code.\n_Next:_ Complete the item record before the next shipment is booked."
+        "text": ":large_orange_circle: *BOM-TIN-4* _(open since 2026-12-04)_: BOM-TIN-4 (Bomi Beauty Velvet Lip Tint 4g) has no HS code.\n_Next:_ Complete the item record before the next shipment is booked."
       }
     },
     {
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": ":large_orange_circle: *JEJ-SER-30*: JEJ-SER-30 (Jeju Leaf Vitamin C Serum 30ml) has no import registration.\n_Next:_ Complete the item record before the next shipment is booked."
+        "text": ":large_orange_circle: *JEJ-SER-30* _(open since 2026-12-04)_: JEJ-SER-30 (Jeju Leaf Vitamin C Serum 30ml) has no import registration.\n_Next:_ Complete the item record before the next shipment is booked."
       }
     },
     {
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": ":large_orange_circle: *SHP-2041*: SHP-2041 now reaches the warehouse around 2026-12-07, 4 days after its ETA 2026-12-03.\n_Next:_ Tell sales and marketing which SKUs arrive late and check stock cover for them."
+        "text": ":large_orange_circle: *SHP-2041* _(open since 2026-12-04)_: SHP-2041 now reaches the warehouse around 2026-12-07, 4 days after its ETA 2026-12-03.\n_Next:_ Tell sales and marketing which SKUs arrive late and check stock cover for them."
       }
     },
     {
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": ":large_orange_circle: *SHP-2052*: SHP-2052 now reaches the warehouse around 2026-12-09, 4 days after its ETA 2026-12-05.\n_Next:_ Tell sales and marketing which SKUs arrive late and check stock cover for them."
+        "text": ":large_orange_circle: *SHP-2052* _(open since 2026-12-04)_: SHP-2052 now reaches the warehouse around 2026-12-09, 4 days after its ETA 2026-12-05.\n_Next:_ Tell sales and marketing which SKUs arrive late and check stock cover for them."
       }
     },
     {

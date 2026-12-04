@@ -31,10 +31,19 @@ def find_duplicates(items: list[Item]) -> list[list[Item]]:
     def union(a: str, b: str) -> None:
         parent[find(a)] = find(b)
 
-    for key in (lambda i: i.barcode, lambda i: (i.brand.lower(), normalize_name(i.name))):
+    def barcode_key(item: Item) -> str | None:
+        return item.barcode.strip() or None if item.barcode else None
+
+    def name_key(item: Item) -> tuple[str, str] | None:
+        name = normalize_name(item.name)
+        return (item.brand.strip().lower(), name) if name else None
+
+    for key in (barcode_key, name_key):
         first: dict[object, str] = {}
         for item in items:
             k = key(item)
+            if k is None:  # a blank barcode or name says nothing about identity
+                continue
             if k in first:
                 union(item.sku, first[k])
             else:
@@ -49,6 +58,8 @@ def find_duplicates(items: list[Item]) -> list[list[Item]]:
 def audit_item_master(items: list[Item]) -> list[Alert]:
     alerts = []
     for group in find_duplicates(items):
+        # The master is the most complete record (registration, then HS code), then the shortest SKU.
+        group = sorted(group, key=lambda i: (not i.regulatory_reg_no, not i.hs_code, len(i.sku), i.sku))
         skus = [i.sku for i in group]
         alerts.append(
             Alert(

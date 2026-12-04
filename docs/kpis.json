@@ -7,7 +7,7 @@
   "avg_days_at_customs": 2.8,
   "skus_tracked": 42,
   "skus_at_stockout_risk": 2,
-  "median_cover_days": 45.0,
+  "median_cover_days": 44.3,
   "item_master_issues": 4,
   "alerts": {
     "critical": 3,
@@ -20,5 +20,7 @@
     "arrived": 5,
     "cleared": 4,
     "received": 4
-  }
+  },
+  "new_alerts": 0,
+  "resolved_alerts": 0
 }

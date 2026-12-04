@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from datetime import date
+from statistics import median
 
 from .models import Alert, Shipment, Stage, StockPosition
 from .rules import Policy, projected_arrival
@@ -30,8 +31,8 @@ def compute(
         else None,
         "skus_tracked": len(stock),
         "skus_at_stockout_risk": codes.get("stockout_risk", 0),
-        "median_cover_days": round(covers[len(covers) // 2], 1) if covers else None,
-        "item_master_issues": codes.get("duplicate_sku", 0) + codes.get("incomplete_item", 0),
+        "median_cover_days": round(median(covers), 1) if covers else None,
+        "item_master_issues": codes.get("duplicate_sku", 0) + codes.get("incomplete_item", 0) + codes.get("unknown_sku", 0),
         "alerts": {
             "critical": severities.get("critical", 0),
             "warning": severities.get("warning", 0),
