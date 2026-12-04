@@ -1,0 +1,183 @@
+[
+  {
+    "code": "missing_documents",
+    "severity": "critical",
+    "subject": "SHP-2041",
+    "message": "SHP-2041 is missing import registration.",
+    "action": "Get the documents from the brand or forwarder before the goods reach customs.",
+    "facts": {
+      "missing": [
+        "import_registration"
+      ],
+      "stage": "arrived"
+    }
+  },
+  {
+    "code": "stockout_risk",
+    "severity": "critical",
+    "subject": "SEO-SUN-50",
+    "message": "SEO-SUN-50 has 2.0 days of stock; nothing is on the way.",
+    "action": "Place an urgent air order of about 312 units.",
+    "facts": {
+      "cover_days": 2.0,
+      "days_to_next_arrival": null,
+      "gap_days": 17.0,
+      "suggested_air_order_units": 312
+    }
+  },
+  {
+    "code": "unregistered_item",
+    "severity": "critical",
+    "subject": "SHP-2074",
+    "message": "SHP-2074 carries 1 SKU with no import registration: JEJ-SER-30.",
+    "action": "Pull these SKUs from the shipment or file the registration; customs will not release them.",
+    "facts": {
+      "skus": [
+        "JEJ-SER-30"
+      ]
+    }
+  },
+  {
+    "code": "customs_hold",
+    "severity": "warning",
+    "subject": "SHP-2041",
+    "message": "SHP-2041 has been held at customs in Nhava Sheva for 9 days (normal: 5).",
+    "action": "Call the customs broker for the hold reason and send any missing document today.",
+    "facts": {
+      "stage": "arrived",
+      "days_in_stage": 9,
+      "normal_days": 5
+    }
+  },
+  {
+    "code": "duplicate_sku",
+    "severity": "warning",
+    "subject": "HAN-TON-150",
+    "message": "2 SKUs look like the same product: HAN-TON-150, HAN-TON-150-MP ('Haneul Lab Rice Toner 150ml').",
+    "action": "Keep HAN-TON-150 as the master SKU and map the others to it in every channel.",
+    "facts": {
+      "skus": [
+        "HAN-TON-150",
+        "HAN-TON-150-MP"
+      ],
+      "names": [
+        "Haneul Lab Rice Toner 150ml",
+        "HANEUL LAB Rice Toner (150 mL)"
+      ]
+    }
+  },
+  {
+    "code": "duplicate_sku",
+    "severity": "warning",
+    "subject": "SEO-CLE-150",
+    "message": "2 SKUs look like the same product: SEO-CLE-150, SEO-CLE-150B ('Seoul Dew Low pH Gel Cleanser 150ml').",
+    "action": "Keep SEO-CLE-150 as the master SKU and map the others to it in every channel.",
+    "facts": {
+      "skus": [
+        "SEO-CLE-150",
+        "SEO-CLE-150B"
+      ],
+      "names": [
+        "Seoul Dew Low pH Gel Cleanser 150ml",
+        "Seoul Dew Low-pH Gel Cleanser 150 ml"
+      ]
+    }
+  },
+  {
+    "code": "incomplete_item",
+    "severity": "warning",
+    "subject": "BOM-TIN-4",
+    "message": "BOM-TIN-4 (Bomi Beauty Velvet Lip Tint 4g) has no HS code.",
+    "action": "Complete the item record before the next shipment is booked.",
+    "facts": {
+      "missing": [
+        "HS code"
+      ]
+    }
+  },
+  {
+    "code": "incomplete_item",
+    "severity": "warning",
+    "subject": "JEJ-SER-30",
+    "message": "JEJ-SER-30 (Jeju Leaf Vitamin C Serum 30ml) has no import registration.",
+    "action": "Complete the item record before the next shipment is booked.",
+    "facts": {
+      "missing": [
+        "import registration"
+      ]
+    }
+  },
+  {
+    "code": "late_arrival",
+    "severity": "warning",
+    "subject": "SHP-2041",
+    "message": "SHP-2041 now reaches the warehouse around 2026-12-07, 4 days after its ETA 2026-12-03.",
+    "action": "Tell sales and marketing which SKUs arrive late and check stock cover for them.",
+    "facts": {
+      "eta": "2026-12-03",
+      "projected": "2026-12-07",
+      "slip_days": 4
+    }
+  },
+  {
+    "code": "late_arrival",
+    "severity": "warning",
+    "subject": "SHP-2052",
+    "message": "SHP-2052 now reaches the warehouse around 2026-12-09, 4 days after its ETA 2026-12-05.",
+    "action": "Tell sales and marketing which SKUs arrive late and check stock cover for them.",
+    "facts": {
+      "eta": "2026-12-05",
+      "projected": "2026-12-09",
+      "slip_days": 4
+    }
+  },
+  {
+    "code": "missing_documents",
+    "severity": "warning",
+    "subject": "SHP-2063",
+    "message": "SHP-2063 is missing certificate of origin.",
+    "action": "Get the documents from the brand or forwarder before the goods reach customs.",
+    "facts": {
+      "missing": [
+        "certificate_of_origin"
+      ],
+      "stage": "booked"
+    }
+  },
+  {
+    "code": "stage_overdue",
+    "severity": "warning",
+    "subject": "SHP-2052",
+    "message": "SHP-2052 has been in transit for 7 days (normal: 4).",
+    "action": "Ask the forwarder for a status update and a new date.",
+    "facts": {
+      "stage": "departed",
+      "days_in_stage": 7,
+      "normal_days": 4
+    }
+  },
+  {
+    "code": "stockout_risk",
+    "severity": "warning",
+    "subject": "MOR-ESS-100",
+    "message": "MOR-ESS-100 has 8.0 days of stock; the next delivery is 20 days away.",
+    "action": "Place an urgent air order of about 217 units.",
+    "facts": {
+      "cover_days": 8.0,
+      "days_to_next_arrival": 20,
+      "gap_days": 4.0,
+      "suggested_air_order_units": 217
+    }
+  },
+  {
+    "code": "overstock",
+    "severity": "info",
+    "subject": "HAN-MAS-10",
+    "message": "HAN-MAS-10 has 200 days of stock plus 0 units inbound.",
+    "action": "Pause reorders and consider a promotion or moving stock to another channel.",
+    "facts": {
+      "cover_days": 200.0,
+      "inbound_units": 0
+    }
+  }
+]
